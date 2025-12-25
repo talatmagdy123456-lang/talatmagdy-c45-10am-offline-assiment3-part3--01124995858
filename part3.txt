@@ -1,0 +1,33 @@
+Part 3
+
+1. What is the Node.js Event Loop?
+
+The Event Loop is a mechanism in Node.js that allows it to perform non-blocking asynchronous operations. It continuously checks the call stack and the callback queue, and when the call stack is empty, it pushes pending callbacks to be executed. This enables Node.js to handle multiple operations efficiently using a single thread.
+
+
+2. What is Libuv and What Role Does It Play in Node.js?
+
+Libuv is a C library used by Node.js to handle asynchronous I/O operations. It provides the event loop, thread pool, and handles tasks such as file system operations, networking, and timers. Libuv allows Node.js to perform non-blocking operations efficiently across different operating systems.
+
+
+3. How Does Node.js Handle Asynchronous Operations Under the Hood?
+
+Node.js handles asynchronous operations by delegating heavy or blocking tasks (like file I/O or DNS operations) to the Libuv thread pool. Once the operation is completed, its callback is placed in the event queue, and the event loop executes it when the call stack becomes empty.
+
+
+4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+	•	Call Stack: Executes synchronous code line by line.
+	•	Event Queue: Holds callbacks of completed asynchronous operations.
+	•	Event Loop: Continuously checks if the call stack is empty and moves callbacks from the event queue to the call stack for execution.
+
+
+5. What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+
+The Node.js thread pool is managed by Libuv and is used to handle expensive operations like file system access and cryptography. By default, it has 4 threads. The size can be changed using the environment variable:
+
+UV_THREADPOOL_SIZE=8
+
+
+6. How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+
+Node.js executes blocking code synchronously, which can block the event loop and delay other operations. Non-blocking code uses asynchronous APIs that allow tasks to run in the background, ensuring the event loop remains free to handle other requests
